@@ -180,11 +180,12 @@
       <h1>Privacy Policy<br>隐私权政策</h1>
       <p class="lede">
         Clear disclosure for a local-first extension that restores distinguishable
-        document and spreadsheet favicons.
+        favicons for supported Feishu, Lark, and Doubao pages and optionally colors
+        supported Feishu and Lark sidebar icons.
       </p>
       <div class="meta">
-        <span>Effective: August 6, 2026</span>
-        <span>生效日期：2026 年 8 月 6 日</span>
+        <span>Effective: August 11, 2026</span>
+        <span>生效日期：2026 年 8 月 11 日</span>
       </div>
       <nav aria-label="Language navigation">
         <a href="#english">English</a>
@@ -197,89 +198,106 @@
         <h2>English</h2>
 
         <div class="notice">
-          The extension processes limited information locally to identify supported
-          Feishu and Lark page types and manage favicon preferences. The developer
-          does not receive this information.
+          The extension processes limited web browsing activity, website content, and
+          user-provided icon data locally to identify supported Feishu, Lark, and Doubao
+          page types, manage favicon preferences, and optionally color supported Feishu
+          and Lark sidebar icons. The developer does not receive this information.
         </div>
 
         <h3>1. Scope and single purpose</h3>
         <p>
-          Feishu &amp; Lark Color Favicons has one purpose: identify Docs, Sheets,
-          and their Wiki-hosted page types on supported Feishu and Lark websites,
-          then display a clear favicon chosen by the user. It does not provide
-          analytics, advertising, document editing, or developer-operated cloud services.
+          Feishu &amp; Lark Color Favicons has one purpose: make supported document types
+          easier to distinguish. It identifies Docs, Sheets, Slides, and Wiki-hosted page
+          types on supported Feishu and Lark websites, as well as supported document pages
+          on <code>www.doubao.com</code>, then displays a clear favicon chosen by the user.
+          It can also color supported Feishu and Lark sidebar icons using the configured
+          colors. It does not provide analytics, advertising, document editing, or
+          developer-operated cloud services.
         </p>
 
         <h3>2. Information processed</h3>
         <ul>
           <li>
             <strong>Web browsing activity:</strong> the current URL route and page
-            identifier on supported Feishu and Lark domains are processed to determine
-            the page type. For a manual per-page override, the extension stores a
-            locally derived hash. It does not store the raw URL or route token.
+            identifier on supported Feishu, Lark, and Doubao domains are processed locally
+            to determine the page type. For a manual per-page override, the extension stores
+            a hash derived locally from the hostname, route, and route token. It does not
+            store the raw URL or route token.
           </li>
           <li>
             <strong>Website content:</strong> the extension may inspect existing favicon
-            references, relevant metadata and type attributes, and limited in-page state
-            associated with the current Wiki identifier. This information is used only
-            to distinguish a Doc from a Sheet and is not written to persistent
-            storage or transmitted.
-            The extension does not intentionally read or retain document body text.
+            references, relevant metadata and type attributes, limited in-page state
+            associated with the current Wiki identifier, custom-title-icon markers, and
+            supported sidebar icon markers. This information is used only to distinguish
+            Docs, Sheets, and Slides, preserve title custom icons, update the favicon, and
+            color supported Feishu and Lark sidebar icons. These page signals are not
+            written to persistent storage or transmitted. The extension does not
+            intentionally read or retain document body text.
           </li>
           <li>
             <strong>User-provided icons:</strong> when a user chooses a local image, it is
-            resized inside the browser and stored locally for use as a favicon.
+            rasterized inside the browser to a 128 × 128 PNG and stored locally for use as
+            a favicon. When applied, its data URL is assigned to the favicon element in the
+            current supported page's DOM and may be observable to that page. It is not copied
+            to sidebar icons or sent to the developer.
           </li>
         </ul>
 
         <h3>3. Storage</h3>
         <ul>
           <li>
-            <code>chrome.storage.sync</code> stores only the enabled state and the
-            selected Doc and Sheet colors. Chrome may synchronize these preferences
-            between the user's signed-in browsers when Chrome Sync is enabled.
+            <code>chrome.storage.sync</code> stores the settings schema version, global
+            enabled state, sidebar enabled state, and selected Doc, Sheet, and Slides
+            colors. Chrome may synchronize these preferences between the user's signed-in
+            browsers when Chrome Sync is enabled.
           </li>
           <li>
-            <code>chrome.storage.local</code> stores user-provided icon data and hashed
-            per-page overrides on the current device.
+            <code>chrome.storage.local</code> stores user-provided Doc, Sheet, and Slides
+            icon data and per-page type overrides keyed by locally derived hashes on the
+            current device. It does not store raw URLs or route tokens.
           </li>
         </ul>
         <p>No developer-operated service receives data from either storage area.</p>
 
         <h3>4. Transmission, sharing, and sale</h3>
         <p>
-          The extension sends no document content, URLs, uploaded icons, settings, or
-          telemetry to a developer-operated server. It contains no analytics or advertising
-          SDK. The developer does not sell, rent, receive, or actively disclose this data
-          to third parties. If the user enables Chrome Sync, the enabled state and color
-          preferences may be synchronized by Chrome or Google under the user's Chrome and
-          Google account settings.
+          The extension makes no requests to a developer-operated service and sends no
+          document content, URLs, route tokens, uploaded icons, settings, or telemetry to
+          the developer. It contains no analytics or advertising SDK. The developer does
+          not sell, rent, receive, or disclose this data to third parties. If the user enables
+          Chrome Sync, the settings stored in <code>chrome.storage.sync</code> may be
+          synchronized by Chrome or Google under the user's Chrome and Google account
+          settings. Locally stored icons and per-page overrides are not included in that sync.
+          To display a user-provided favicon, its locally stored data URL is assigned to the
+          current supported page's favicon DOM element as described above; the extension does
+          not otherwise transfer it.
         </p>
 
         <h3>5. Use and Limited Use compliance</h3>
         <p>
           Information is processed only to provide the extension's disclosed favicon
-          identification and customization features. The use of information received
-          from Chrome APIs adheres to the Chrome Web Store User Data Policy, including
-          the Limited Use requirements. It is never used for advertising, profiling,
-          creditworthiness, or lending purposes.
+          identification and customization features and supported Feishu and Lark sidebar
+          coloring. The use of information received from Chrome APIs adheres to the Chrome
+          Web Store User Data Policy, including the Limited Use requirements. It is never
+          used for advertising, profiling, creditworthiness, or lending purposes.
         </p>
 
         <h3>6. Retention and user control</h3>
         <p>
           Users can restore default colors, remove custom icons, pause the extension,
-          or return an individual page override to Automatic from the extension UI.
-          Local data is retained until the user changes it, clears the extension's storage,
-          or uninstalls the extension. Synced preferences are governed by Chrome Sync's
-          retention controls.
+          independently disable sidebar coloring, or return an individual page override
+          to Automatic from the extension UI. Local data is retained until the user changes
+          it, clears the extension's storage, or uninstalls the extension. Synced preferences
+          are governed by Chrome Sync's retention controls.
         </p>
 
         <h3>7. Security and data minimization</h3>
         <p>
           All executable code is included in the extension package. The extension does
-          not load remote JavaScript or WebAssembly. Host access is limited to supported
-          Feishu and Lark domains, and processing is limited to information used for
-          page-type identification.
+          not load remote JavaScript or WebAssembly. Host access is limited to
+          <code>*.feishu.cn</code>, <code>*.larkoffice.com</code>,
+          <code>*.larksuite.com</code>, and <code>www.doubao.com</code>. Processing is
+          limited to information required for the disclosed favicon and sidebar features.
         </p>
 
         <h3>8. Changes to this policy</h3>
@@ -298,66 +316,78 @@
         <h2>简体中文</h2>
 
         <div class="notice">
-          本扩展仅在本机处理用于识别飞书与 Lark 页面类型、管理标签页图标偏好的有限信息；
-          开发者不会收到这些信息。
+          本扩展仅在本机处理有限的网络记录、网站内容和用户提供的图标数据，用于识别受支持的
+          飞书、Lark 与豆包页面类型、管理标签页图标偏好，并可选为飞书 / Lark 的受支持侧栏
+          图标着色；开发者不会收到这些信息。
         </div>
 
         <h3>1. 适用范围与单一用途</h3>
         <p>
-          飞书 / Lark 彩色标签页图标只有一个用途：在受支持的飞书和 Lark 网站上识别文档、
-          电子表格及其 Wiki 承载类型，并显示用户选择的清晰标签页图标。本扩展不提供分析、广告、
+          飞书 / Lark 彩色标签页图标只有一个用途：让受支持的文档类型更容易区分。本扩展会在
+          受支持的飞书和 Lark 网站上识别文档、电子表格、幻灯片及其 Wiki 承载类型，也会识别
+          <code>www.doubao.com</code> 上受支持的文档页面，并显示用户选择的清晰标签页图标；
+          还可使用配置的颜色为飞书 / Lark 的受支持侧栏图标着色。本扩展不提供分析、广告、
           文档编辑或由开发者运营的云端服务。
         </p>
 
         <h3>2. 处理的信息</h3>
         <ul>
           <li>
-            <strong>网络历史记录：</strong>扩展会在受支持的飞书和 Lark 域名上处理当前 URL 路由和页面标识，
-            以判断页面类型。用户为单个页面设置手动覆盖时，扩展仅保存由租户域名、路由和 token
-            在本机生成的哈希值，
-            不保存原始 URL 或路由 token。
+            <strong>网络记录（Web browsing activity）：</strong>扩展会在受支持的飞书、Lark 与
+            豆包域名上，在本机处理当前 URL 路由和页面标识，以判断页面类型。用户为单个页面设置
+            手动覆盖时，扩展仅保存由 hostname、路由和路由 token 在本机生成的哈希值，不保存
+            原始 URL 或路由 token。
           </li>
           <li>
             <strong>网站内容：</strong>扩展可能检查页面现有 favicon 引用、相关元数据和类型属性，
-            以及与当前 Wiki 标识相关的有限页面状态。这些信息仅用于区分文档和电子表格，
-            不会写入持久化存储，也不会传输。扩展不会有意读取或保存文档正文。
+            与当前 Wiki 标识相关的有限页面状态、标题自定义图标标记及受支持的侧栏图标标记。
+            这些信息仅用于区分文档、电子表格和幻灯片，保留标题自定义图标，更新 favicon，
+            以及为飞书 / Lark 的受支持侧栏图标着色；不会写入持久化存储，也不会传输。
+            扩展不会有意读取或保存文档正文。
           </li>
           <li>
             <strong>用户提供的图标：</strong>用户选择本地图片后，图片仅在浏览器中缩放，
-            并保存在本机供 favicon 使用。
+            栅格化为 128 × 128 PNG，并保存在本机供 favicon 使用。应用图标时，其 data URL 会写入
+            当前受支持页面的 favicon DOM 元素，因此该页面可能读取此元素；图标不会复制到侧栏，
+            也不会发送给开发者。
           </li>
         </ul>
 
         <h3>3. 存储方式</h3>
         <ul>
           <li>
-            <code>chrome.storage.sync</code> 仅保存扩展开关状态以及文档、电子表格的颜色。
-            用户开启 Chrome 同步时，Chrome 可能会在用户已登录的浏览器之间同步这些偏好。
+            <code>chrome.storage.sync</code> 保存设置结构版本、扩展总开关、侧栏开关，以及文档、
+            电子表格和幻灯片的颜色。用户开启 Chrome 同步时，Chrome 可能会在用户已登录的浏览器
+            之间同步这些偏好。
           </li>
           <li>
-            <code>chrome.storage.local</code> 在当前设备保存用户提供的图标数据及单页覆盖的哈希标识。
+            <code>chrome.storage.local</code> 在当前设备保存用户提供的文档、电子表格和幻灯片图标
+            数据，以及以本机派生哈希为键的单页类型覆盖；不保存原始 URL 或路由 token。
           </li>
         </ul>
         <p>任何由开发者运营的服务都不会接收上述两类存储中的数据。</p>
 
         <h3>4. 传输、共享与出售</h3>
         <p>
-          本扩展不会把文档内容、URL、上传的图标、设置或遥测信息发送到开发者运营的服务器，
-          也不包含分析或广告 SDK。开发者不会出售、出租、接收这些数据，也不会主动向第三方披露。
-          如果用户开启 Chrome 同步，扩展开关和颜色偏好可能由 Chrome 或 Google 根据用户的
-          Chrome 与 Google 账号设置进行同步。
+          本扩展不会向开发者运营的服务发起请求，也不会把文档内容、URL、路由 token、上传的
+          图标、设置或遥测信息发送给开发者；扩展不包含分析或广告 SDK。开发者不会出售、出租、
+          接收这些数据，也不会向第三方披露。如果用户开启 Chrome 同步，保存在
+          <code>chrome.storage.sync</code> 中的设置可能由 Chrome 或 Google 根据用户的 Chrome 与
+          Google 账号设置进行同步；本地图标和单页覆盖不会参与该同步。
+          为显示用户提供的 favicon，其本地 data URL 会按上述方式写入当前受支持页面的 favicon
+          DOM 元素；除此之外，扩展不会传输该图标。
         </p>
 
         <h3>5. 使用范围与 Limited Use 合规</h3>
         <p>
-          相关信息只用于本扩展已披露的页面类型识别和 favicon 自定义功能。
-          通过 Chrome API 获得的信息将遵守 Chrome 应用商店用户数据政策，
+          相关信息只用于本扩展已披露的页面类型识别、favicon 自定义功能，以及飞书 / Lark
+          受支持侧栏的图标着色。通过 Chrome API 获得的信息将遵守 Chrome 应用商店用户数据政策，
           包括 Limited Use 要求；绝不会用于广告、画像、信用评估或贷款用途。
         </p>
 
         <h3>6. 保留与用户控制</h3>
         <p>
-          用户可以在扩展界面恢复默认颜色、移除自定义图标、暂停扩展，
+          用户可以在扩展界面恢复默认颜色、移除自定义图标、暂停扩展、单独关闭侧栏着色，
           或把单页覆盖恢复为“自动”。本地数据会保留至用户修改、清除扩展存储或卸载扩展；
           已同步偏好的保留由 Chrome 同步机制控制。
         </p>
@@ -365,7 +395,9 @@
         <h3>7. 安全与最小化处理</h3>
         <p>
           所有可执行代码均包含在扩展安装包内，不加载远程 JavaScript 或 WebAssembly。
-          主机访问范围仅限受支持的飞书与 Lark 域名，并将处理范围限制在用于页面类型识别的信息。
+          主机访问范围仅限 <code>*.feishu.cn</code>、<code>*.larkoffice.com</code>、
+          <code>*.larksuite.com</code> 与 <code>www.doubao.com</code>，并将处理范围限制在已披露的
+          favicon 与侧栏功能所必需的信息。
         </p>
 
         <h3>8. 政策变更</h3>
@@ -380,7 +412,8 @@
     </article>
 
     <footer>
-      Independent third-party extension · Not affiliated with Feishu, Lark, or ByteDance
+      Independent third-party extension · Not affiliated with Feishu, Lark, Doubao, or ByteDance<br>
+      独立第三方扩展 · 与飞书、Lark、豆包或字节跳动不存在隶属、授权或背书关系
     </footer>
   </main>
 </body>
